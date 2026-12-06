@@ -1,0 +1,11 @@
+{
+    "files.exclude": {
+        "**/storage/framework/views/*.php": true
+    },
+    "intelephense.files.exclude": [
+        "**/.git/**",
+        "**/node_modules/**",
+        "**/vendor/**/{Tests,tests}/**",
+        "**/storage/framework/views/**"
+    ]
+}
