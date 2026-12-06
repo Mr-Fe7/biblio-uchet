@@ -1,1 +1,14 @@
-@extends('layouts.app') @section('content')<p><a href="{{ route('home') }}">← К каталогу</a></p><h1>Заказ книги</h1><div class="cols"><section class="panel"><h2>{{ $book->title }}</h2><p class="muted">{{ $book->author }} · {{ $book->year }} · {{ $book->genre }}</p></section><section class="panel"><h2>Адрес доставки</h2><form method="POST" action="{{ route('client.store') }}">@csrf<input type="hidden" name="book_id" value="{{ $book->id }}"><label>Адрес доставки</label><input name="delivery_address" value="{{ old('delivery_address') }}" required><button>Оформить заказ</button></form></section></div>@endsection
+@extends('layouts.app')
+
+@section('content')
+    <p><a href="{{ route('home') }}">К каталогу</a></p>
+    <h1>Заказ книги</h1>
+    <p>{{ $book->title }} — {{ $book->author }}, {{ $book->year }}, {{ $book->genre }}</p>
+
+    <form method="post" action="{{ route('client.store') }}">
+        @csrf
+        <input type="hidden" name="book_id" value="{{ $book->id }}">
+        <p><label>Адрес доставки <input name="delivery_address" value="{{ old('delivery_address') }}" required></label></p>
+        <button>Оформить заказ</button>
+    </form>
+@endsection
