@@ -1,0 +1,1 @@
+@extends('layouts.app') @section('content')<div class="panel auth"><h1>Вход</h1><form method="POST" action="{{ route('login') }}">@csrf<label>Логин</label><input name="login" value="{{ old('login') }}" required><label>Пароль</label><input type="password" name="password" required><button>Войти</button></form><p><a href="{{ route('register') }}">Регистрация</a></p></div>@endsection
